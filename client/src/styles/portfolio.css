@@ -250,23 +250,15 @@ body.is-preloading {
   pointer-events: none;
 }
 
-/* ---------- REALISTIC SPIDER WEBS & CRAWLING SPIDERS ---------- */
-.spider-effects-layer {
+.scroll-puzzle-bg {
   position: fixed;
-  inset: 0;
-  z-index: 6200;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.spider-web-canvas,
-.spider-crawl-canvas {
-  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  z-index: 0;
   pointer-events: none;
 }
+
 .aurora-bg {
   position: fixed;
   inset: 0;
@@ -388,6 +380,8 @@ body.is-preloading {
 }
 
 .nav-links a {
+  position: relative;
+  display: block;
   padding: 7px 14px;
   border-radius: 999px;
   font-family: var(--font-mono);
@@ -398,10 +392,27 @@ body.is-preloading {
   transition: color 0.2s ease, background 0.2s ease;
 }
 
-.nav-links a:hover,
+.nav-links a:hover:not(.active) {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.06);
+}
+
 .nav-links a.active {
   color: #05070b;
-  background: var(--emerald-bright);
+}
+
+.nav-link-text {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-active-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--emerald-bright), var(--gold-bright));
+  box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35), 0 0 12px rgba(251, 191, 36, 0.2);
+  z-index: 0;
 }
 
 .nav-progress-bar {

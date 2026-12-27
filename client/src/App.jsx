@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import WelcomeIntro from "./components/WelcomeIntro";
-import SpiderEffects from "./components/SpiderEffects";
+import ScrollPuzzleBg from "./components/ScrollPuzzleBg";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import AboutIntro from "./components/AboutIntro";
@@ -54,12 +54,13 @@ export default function App() {
   return (
     <>
       <WelcomeIntro onFinish={() => setIntroDone(true)} />
-      <SpiderEffects />
 
       <div className="aurora-bg" aria-hidden="true">
         <div className="aurora-orb one" />
         <div className="aurora-orb two" />
       </div>
+
+      <ScrollPuzzleBg />
 
       <Navbar onNavigate={scrollTo} />
 

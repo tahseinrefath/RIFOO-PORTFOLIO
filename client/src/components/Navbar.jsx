@@ -32,6 +32,7 @@ export default function Navbar({ onNavigate }) {
 
   const handleClick = (e, href) => {
     e.preventDefault();
+    setActiveId(href.slice(1));
     setMenuOpen(false);
     onNavigate?.(href);
   };
@@ -50,17 +51,28 @@ export default function Navbar({ onNavigate }) {
         </a>
 
         <ul className={`nav-links ${menuOpen ? "show" : ""}`}>
-          {LINKS.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                className={activeId === l.href.slice(1) ? "active" : ""}
-                onClick={(e) => handleClick(e, l.href)}
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
+          {LINKS.map((l) => {
+            const isActive = activeId === l.href.slice(1);
+            return (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  className={isActive ? "active" : ""}
+                  onClick={(e) => handleClick(e, l.href)}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeNavPill"
+                      className="nav-active-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="nav-link-text">{l.label}</span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         <button
