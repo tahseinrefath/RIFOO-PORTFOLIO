@@ -41,10 +41,11 @@ export default function Certifications() {
       <div className="container">
         <motion.div
           className="sec-head"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          initial={{ opacity: 0, y: 40, rotateX: 12 }}
+          whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          style={{ transformPerspective: 1000 }}
         >
           <span className="kicker"><i /> CREDENTIALS &amp; HONORS</span>
           <h2 className="sec-title">
@@ -56,7 +57,7 @@ export default function Certifications() {
         <motion.div
           initial={{ opacity: 0, y: 50, scale: 0.96, rotateX: 14 }}
           whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           style={{ transformPerspective: 1000 }}
         >
@@ -80,7 +81,7 @@ export default function Certifications() {
               key={cert.title}
               initial={{ opacity: 0, y: 44, scale: 0.95, rotateX: 14 }}
               whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.7, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -4 }}
               style={{ transformPerspective: 1000 }}

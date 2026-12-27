@@ -8,10 +8,11 @@ export default function Services() {
       <div className="container">
         <motion.div
           className="sec-head"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          initial={{ opacity: 0, y: 40, rotateX: 12 }}
+          whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          style={{ transformPerspective: 1000 }}
         >
           <span className="kicker"><i /> CAPABILITIES</span>
           <h2 className="sec-title">
@@ -25,7 +26,7 @@ export default function Services() {
               key={svc.num}
               initial={{ opacity: 0, y: 52, scale: 0.94, rotateX: 16 }}
               whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{
                 type: "spring",
                 stiffness: 115,

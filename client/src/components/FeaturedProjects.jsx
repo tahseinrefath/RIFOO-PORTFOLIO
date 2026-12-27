@@ -148,10 +148,11 @@ export default function FeaturedProjects() {
       <div className="container">
         <motion.div
           className="sec-head"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          initial={{ opacity: 0, y: 40, rotateX: 12 }}
+          whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          style={{ transformPerspective: 1000 }}
         >
           <span className="kicker"><i /> SELECTED WORK</span>
           <h2 className="sec-title">
@@ -168,7 +169,7 @@ export default function FeaturedProjects() {
                 className={`glass-card proj-card ${isFlipped ? "flip" : ""}`}
                 initial={{ opacity: 0, y: 68, scale: 0.96, rotateY: isFlipped ? -8 : 8 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1, rotateY: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
                 style={{ transformPerspective: 1100 }}
               >

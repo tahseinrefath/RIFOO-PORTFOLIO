@@ -51,7 +51,7 @@ export default function Contact() {
             className="contact-left"
             initial={{ opacity: 0, y: 58 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="kicker"><i /> AVAILABLE FOR ROLES &amp; COLLABORATION</span>
@@ -92,7 +92,7 @@ export default function Contact() {
           <motion.div
             initial={{ opacity: 0, y: 70, scale: 0.96, rotateX: 14 }}
             whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
             style={{ transformPerspective: 1000 }}
           >
