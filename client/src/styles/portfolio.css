@@ -59,12 +59,12 @@ body.is-preloading {
   overflow: hidden;
 }
 
-/* ---------- GREEN FIRE-INSPIRED WELCOME INTRO SCREEN ---------- */
-.fire-intro-overlay {
+/* ---------- 3D HOLOGRAPHIC CRYSTAL & ORBITAL STARFIELD WELCOME INTRO ---------- */
+.holo-intro-overlay {
   position: fixed;
   inset: 0;
   z-index: 6000;
-  background: radial-gradient(circle at 50% 62%, #042217 0%, #03110c 48%, #05070b 100%);
+  background: radial-gradient(circle at 50% 48%, rgba(16, 185, 129, 0.14) 0%, #070d16 44%, #05070b 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -72,182 +72,142 @@ body.is-preloading {
   padding: 24px;
   text-align: center;
   overflow: hidden;
+  perspective: 1200px;
+  will-change: transform, opacity, filter;
 }
 
-.fire-glow-bg {
+.holo-ambient-glow {
   position: absolute;
-  bottom: -140px;
+  top: 48%;
   left: 50%;
-  transform: translateX(-50%);
-  width: min(680px, 120vw);
-  height: 420px;
+  transform: translate(-50%, -50%);
+  width: min(620px, 95vw);
+  height: min(620px, 95vw);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.34) 0%, rgba(52, 211, 153, 0.16) 45%, transparent 72%);
-  filter: blur(55px);
+  background: radial-gradient(
+    circle,
+    rgba(16, 185, 129, 0.2) 0%,
+    rgba(251, 191, 36, 0.08) 38%,
+    transparent 70%
+  );
+  filter: blur(48px);
   pointer-events: none;
-  animation: firePulse 2.4s ease-in-out infinite;
+  z-index: 0;
 }
 
-@keyframes firePulse {
-  0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.8; }
-  50% { transform: translateX(-50%) scale(1.1); opacity: 1; }
-}
-
-.fire-embers {
+.holo-canvas {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  overflow: hidden;
+  z-index: 1;
 }
 
-.ember-spark {
-  position: absolute;
-  bottom: 18%;
-  border-radius: 50%;
-  background: radial-gradient(circle, #d1fae5 0%, #34d399 55%, #059669 100%);
-  box-shadow: 0 0 12px rgba(52, 211, 153, 0.9);
-}
-
-.fire-intro-content {
+.holo-intro-content {
   position: relative;
   z-index: 2;
   max-width: 780px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  transform-style: preserve-3d;
 }
 
-.fire-emblem {
-  width: 58px;
-  height: 58px;
+.holo-emblem {
+  width: 64px;
+  height: 64px;
   border-radius: 18px;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(52, 211, 153, 0.16));
-  border: 1px solid rgba(52, 211, 153, 0.55);
-  box-shadow: 0 0 32px rgba(16, 185, 129, 0.38);
-  color: #6ee7b7;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(13, 18, 28, 0.72));
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  box-shadow:
+    0 12px 32px rgba(5, 7, 11, 0.65),
+    0 0 28px rgba(16, 185, 129, 0.28),
+    inset 0 1px 0 rgba(251, 191, 36, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f8fafc;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.75rem;
   display: grid;
   place-items: center;
-  font-size: 1.65rem;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
+  text-shadow: 0 0 18px rgba(52, 211, 153, 0.55);
 }
 
-.fire-title-stage {
-  position: relative;
-  display: inline-block;
-  padding-top: 76px;
-}
-
-.all-letters-flame-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.fire-title {
-  position: relative;
-  z-index: 1;
+.holo-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 5.2vw, 3.8rem);
+  font-size: clamp(2rem, 5.2vw, 3.75rem);
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.2;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: #f8fafc;
   margin-bottom: 14px;
+  text-shadow: 0 8px 32px rgba(5, 7, 11, 0.85);
 }
 
-.flame-char-wrap {
-  position: relative;
-  display: inline-block;
-}
-
-.letter-flame-canvas {
-  position: absolute;
-  left: 50%;
-  bottom: 58%;
-  transform: translateX(-50%);
-  width: 2.1em;
-  height: 2.6em;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.flame-char {
-  position: relative;
-  z-index: 1;
-}
-
-.flame-space {
-  display: inline-block;
-  width: 0.28em;
-}
-
-.fire-text-flow .flame-char {
-  background: linear-gradient(90deg, #d1fae5 0%, #34d399 35%, #10b981 70%, #d1fae5 100%);
-  background-size: 200% auto;
+.holo-title-accent {
+  background: linear-gradient(90deg, #34d399 0%, #10b981 45%, #fbbf24 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 16px rgba(52, 211, 153, 0.65));
-  animation: fireShimmer 2.4s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.35));
 }
 
-@keyframes fireShimmer {
-  0% { background-position: 0% center; }
-  100% { background-position: 200% center; }
-}
-
-.fire-tagline {
+.holo-tagline {
   font-family: var(--font-mono);
   font-size: clamp(0.74rem, 1.4vw, 0.9rem);
   letter-spacing: 0.1em;
-  color: #a7f3d0;
-  margin-bottom: 26px;
+  color: #cbd5e1;
+  margin-bottom: 28px;
 }
 
-.fire-bar-track {
+.holo-bar-track {
   width: min(280px, 72vw);
   height: 3px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.1);
   overflow: hidden;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.18);
 }
 
-.fire-bar-fill {
+.holo-bar-fill {
   width: 100%;
   height: 100%;
   transform-origin: left center;
-  background: linear-gradient(90deg, #059669, #34d399, #a7f3d0);
+  background: linear-gradient(90deg, #10b981, #34d399, #fbbf24);
 }
 
-.fire-skip-btn {
+.holo-skip-btn {
   position: absolute;
   bottom: 28px;
-  padding: 8px 18px;
+  padding: 9px 20px;
   border-radius: 999px;
-  border: 1px solid rgba(52, 211, 153, 0.4);
-  background: rgba(16, 185, 129, 0.08);
-  color: #a7f3d0;
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  background: rgba(13, 18, 28, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #e2e8f0;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
   z-index: 2;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.fire-skip-btn:hover {
-  background: rgba(16, 185, 129, 0.24);
+.holo-skip-btn:hover {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(251, 191, 36, 0.55);
   color: #ffffff;
+  transform: translateY(-1px);
 }
 
-.burn-transition-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 6100;
-  pointer-events: none;
+@media (prefers-reduced-motion: reduce) {
+  .holo-intro-overlay,
+  .holo-skip-btn {
+    transition: none;
+  }
 }
 
 .scroll-puzzle-bg {
