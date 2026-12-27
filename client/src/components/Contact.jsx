@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Tilt3DCard from "./Tilt3DCard";
 
 export default function Contact() {
   const [toast, setToast] = useState("");
@@ -89,48 +90,50 @@ export default function Contact() {
           </motion.div>
 
           <motion.div
-            className="glass-card contact-island"
-            initial={{ opacity: 0, y: 70, scale: 0.96 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            initial={{ opacity: 0, y: 70, scale: 0.96, rotateX: 14 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            style={{ transformPerspective: 1000 }}
           >
-            <a href="mailto:m.tahseinrifath@gmail.com" className="ci-row ci-row-link">
-              <div>
-                <span>EMAIL</span>
-                <strong>m.tahseinrifath@gmail.com</strong>
+            <Tilt3DCard className="glass-card contact-island" maxTilt={5}>
+              <a href="mailto:m.tahseinrifath@gmail.com" className="ci-row ci-row-link">
+                <div>
+                  <span>EMAIL</span>
+                  <strong>m.tahseinrifath@gmail.com</strong>
+                </div>
+                <em className="ci-ext">&#8599;</em>
+              </a>
+              <a
+                href="https://wa.me/919789530496"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ci-row ci-row-link"
+              >
+                <div>
+                  <span>WHATSAPP</span>
+                  <strong>+91 97895 30496</strong>
+                </div>
+                <em className="ci-ext">&#8599;</em>
+              </a>
+              <div className="ci-row">
+                <span>BASED IN</span>
+                <strong>Cholapuram, Thanjavur (Open to Bengaluru)</strong>
               </div>
-              <em className="ci-ext">&#8599;</em>
-            </a>
-            <a
-              href="https://wa.me/919789530496"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ci-row ci-row-link"
-            >
-              <div>
-                <span>WHATSAPP</span>
-                <strong>+91 97895 30496</strong>
+              <div className="ci-row">
+                <span>FOCUS</span>
+                <strong>Python &bull; Flask &bull; MySQL &bull; Power BI &bull; Data Analytics</strong>
               </div>
-              <em className="ci-ext">&#8599;</em>
-            </a>
-            <div className="ci-row">
-              <span>BASED IN</span>
-              <strong>Cholapuram, Thanjavur (Open to Bengaluru)</strong>
-            </div>
-            <div className="ci-row">
-              <span>FOCUS</span>
-              <strong>Python &bull; Flask &bull; MySQL &bull; Power BI &bull; Data Analytics</strong>
-            </div>
-            <div className="ci-elsewhere">
-              <span>ELSEWHERE</span>
-              <div className="ci-socials">
-                <a href="https://github.com/tahseinrefath?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a>
-                <a href="https://linkedin.com/in/tahsein-refath-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
-                <a href="https://wa.me/919789530496" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a>
-                <a href="mailto:m.tahseinrifath@gmail.com" aria-label="Email">&#9993;</a>
+              <div className="ci-elsewhere">
+                <span>ELSEWHERE</span>
+                <div className="ci-socials">
+                  <a href="https://github.com/tahseinrefath?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a>
+                  <a href="https://linkedin.com/in/tahsein-refath-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+                  <a href="https://wa.me/919789530496" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a>
+                  <a href="mailto:m.tahseinrifath@gmail.com" aria-label="Email">&#9993;</a>
+                </div>
               </div>
-            </div>
+            </Tilt3DCard>
           </motion.div>
         </div>
       </div>

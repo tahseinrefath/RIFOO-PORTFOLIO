@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import Tilt3DCard from "./Tilt3DCard";
 
 const FIRST_PRIZE = {
   title: "Celestra '26 Software Expo — 1st Prize Winner",
@@ -53,21 +54,23 @@ export default function Certifications() {
 
         {/* Highlighted First Prize Card with Star Design */}
         <motion.div
-          className="cert-winner-card"
-          initial={{ opacity: 0, y: 50, scale: 0.96 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          initial={{ opacity: 0, y: 50, scale: 0.96, rotateX: 14 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          style={{ transformPerspective: 1000 }}
         >
-          <div className="cert-winner-top">
-            <span className="cert-star-badge">
-              <span className="star-icon" aria-hidden="true">&#9733;</span> FIRST PRIZE WINNER
-            </span>
-            <span className="cert-winner-date">{FIRST_PRIZE.date}</span>
-          </div>
-          <h3 className="cert-winner-title">{FIRST_PRIZE.title}</h3>
-          <p className="cert-winner-issuer">{FIRST_PRIZE.issuer}</p>
-          <p className="cert-winner-detail">{FIRST_PRIZE.detail}</p>
+          <Tilt3DCard className="cert-winner-card" maxTilt={5}>
+            <div className="cert-winner-top">
+              <span className="cert-star-badge">
+                <span className="star-icon" aria-hidden="true">&#9733;</span> FIRST PRIZE WINNER
+              </span>
+              <span className="cert-winner-date">{FIRST_PRIZE.date}</span>
+            </div>
+            <h3 className="cert-winner-title">{FIRST_PRIZE.title}</h3>
+            <p className="cert-winner-issuer">{FIRST_PRIZE.issuer}</p>
+            <p className="cert-winner-detail">{FIRST_PRIZE.detail}</p>
+          </Tilt3DCard>
         </motion.div>
 
         {/* Consistent Grid for the Other 4 Certifications */}
@@ -75,19 +78,21 @@ export default function Certifications() {
           {CERTIFICATIONS.map((cert, idx) => (
             <motion.div
               key={cert.title}
-              className="glass-card cert-card"
-              initial={{ opacity: 0, y: 44, scale: 0.95 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              initial={{ opacity: 0, y: 44, scale: 0.95, rotateX: 14 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -4 }}
+              style={{ transformPerspective: 1000 }}
             >
-              <div className="cert-card-top">
-                <span className="cert-issuer-pill">{cert.issuer}</span>
-                <span className="cert-date">{cert.date}</span>
-              </div>
-              <h3 className="cert-title">{cert.title}</h3>
-              <p className="cert-detail">{cert.detail}</p>
+              <Tilt3DCard className="glass-card cert-card" maxTilt={5}>
+                <div className="cert-card-top">
+                  <span className="cert-issuer-pill">{cert.issuer}</span>
+                  <span className="cert-date">{cert.date}</span>
+                </div>
+                <h3 className="cert-title">{cert.title}</h3>
+                <p className="cert-detail">{cert.detail}</p>
+              </Tilt3DCard>
             </motion.div>
           ))}
         </div>

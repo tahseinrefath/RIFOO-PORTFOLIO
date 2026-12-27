@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import Tilt3DCard from "./Tilt3DCard";
 
 const INTRO_TEXT =
   "Entry-level Python Developer and Data Science graduate (B.Sc. Computer Science with Data Science, CGPA 7.1/10) with hands-on experience building full-stack web applications using Python, Flask, MySQL, HTML, CSS and JavaScript. Skilled in data cleaning and visualization with Pandas, NumPy, Scikit-learn, Power BI, Tableau and Excel. 1st Prize winner at Celestra'26 for the Nehru Canteen Management System, and currently expanding into React.js, Node.js, MongoDB and R. Available to join immediately in Bengaluru.";
@@ -52,7 +53,8 @@ export default function AboutIntro() {
           <motion.div
             ref={bioRef}
             className="glass-card bento-bio"
-            initial={{ opacity: 0, y: 60, rotateX: 8 }}
+            style={{ transformPerspective: 1000 }}
+            initial={{ opacity: 0, y: 60, rotateX: 16 }}
             whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
@@ -74,15 +76,17 @@ export default function AboutIntro() {
           {STATS.map((st, i) => (
             <motion.div
               key={st.label}
-              className="glass-card bento-stat"
-              initial={{ opacity: 0, y: 50, scale: 0.92 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              style={{ transformPerspective: 900, height: "100%" }}
+              initial={{ opacity: 0, y: 50, scale: 0.92, rotateX: 16 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.75, delay: 0.08 * (i + 1), ease: [0.16, 1, 0.3, 1] }}
             >
-              <small>{st.label}</small>
-              <strong className="grad-text">{st.value}</strong>
-              <span>{st.sub}</span>
+              <Tilt3DCard className="glass-card bento-stat" maxTilt={7}>
+                <small>{st.label}</small>
+                <strong className="grad-text">{st.value}</strong>
+                <span>{st.sub}</span>
+              </Tilt3DCard>
             </motion.div>
           ))}
         </div>

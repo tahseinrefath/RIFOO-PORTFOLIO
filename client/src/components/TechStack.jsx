@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
+import Tilt3DCard from "./Tilt3DCard";
 
 const SKILLS = [
   { name: "Python", cat: "Backend", level: 95, tag: "Core Language" },
@@ -84,7 +85,7 @@ export default function TechStack() {
               <motion.div
                 key={skill.name}
                 layout
-                className="skill-spotlight-card glass-card"
+                style={{ height: "100%" }}
                 onMouseMove={handleMouseMove}
                 initial={{ opacity: 0, y: 32, scale: 0.94 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -96,21 +97,23 @@ export default function TechStack() {
                 }}
                 whileHover={{ y: -6, scale: 1.02 }}
               >
-                <div className="skill-card-top">
-                  <span className="skill-tag">{skill.tag}</span>
-                  <span className="skill-pct">{skill.level}%</span>
-                </div>
+                <Tilt3DCard className="skill-spotlight-card glass-card" maxTilt={8}>
+                  <div className="skill-card-top">
+                    <span className="skill-tag">{skill.tag}</span>
+                    <span className="skill-pct">{skill.level}%</span>
+                  </div>
 
-                <h3 className="skill-bold-name">{skill.name}</h3>
+                  <h3 className="skill-bold-name z-pop-md">{skill.name}</h3>
 
-                <div className="skill-meter-track">
-                  <motion.div
-                    className="skill-meter-fill"
-                    initial={{ width: "0%" }}
-                    animate={{ width: gridInView ? `${skill.level}%` : "0%" }}
-                    transition={{ duration: 0.95, delay: 0.1 + (idx % 4) * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  />
-                </div>
+                  <div className="skill-meter-track">
+                    <motion.div
+                      className="skill-meter-fill"
+                      initial={{ width: "0%" }}
+                      animate={{ width: gridInView ? `${skill.level}%` : "0%" }}
+                      transition={{ duration: 0.95, delay: 0.1 + (idx % 4) * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                    />
+                  </div>
+                </Tilt3DCard>
               </motion.div>
             ))}
           </AnimatePresence>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Tilt3DCard from "./Tilt3DCard";
 import { FALLBACK_PROJECTS } from "../data/fallbackData";
 
 function ProjectPreview({ slug }) {
@@ -165,14 +166,27 @@ export default function FeaturedProjects() {
               <motion.article
                 key={proj.slug}
                 className={`glass-card proj-card ${isFlipped ? "flip" : ""}`}
-                initial={{ opacity: 0, y: 68, scale: 0.96 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                initial={{ opacity: 0, y: 68, scale: 0.96, rotateY: isFlipped ? -8 : 8 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1, rotateY: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                style={{ transformPerspective: 1100 }}
               >
-                <div className="proj-visual" onClick={() => setActiveModal(proj)} role="button" tabIndex={0}>
+                <Tilt3DCard
+                  className="proj-visual"
+                  maxTilt={6}
+                  onClick={() => setActiveModal(proj)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveModal(proj);
+                    }
+                  }}
+                >
                   <ProjectPreview slug={proj.slug} />
-                </div>
+                </Tilt3DCard>
 
                 <div className="proj-copy">
                   <span className="proj-meta">{proj.meta}</span>

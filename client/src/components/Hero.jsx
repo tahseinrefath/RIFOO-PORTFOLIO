@@ -1,4 +1,5 @@
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useRef } from "react";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 
 const HERO_PILLS = [
   "Python & Flask",
@@ -8,6 +9,15 @@ const HERO_PILLS = [
 ];
 
 export default function Hero({ onNavigate }) {
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"]
+  });
+  const stageY = useTransform(scrollYProgress, [0, 1], [0, 56]);
+  const stageRotateX = useTransform(scrollYProgress, [0, 1], [0, -8]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -24]);
+
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [10, -10]), { stiffness: 160, damping: 20 });
@@ -25,11 +35,12 @@ export default function Hero({ onNavigate }) {
   };
 
   return (
-    <section id="home" className="hero">
+    <section id="home" ref={heroRef} className="hero">
       <div className="container hero-grid">
-        <div className="hero-copy">
+        <motion.div className="hero-copy" style={{ y: copyY, transformStyle: "preserve-3d" }}>
           <motion.div
             className="hero-status"
+            style={{ z: 12 }}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -40,8 +51,9 @@ export default function Hero({ onNavigate }) {
 
           <motion.h1
             className="hero-title"
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
+            style={{ transformPerspective: 900, z: 24 }}
+            initial={{ opacity: 0, y: 28, rotateX: 10 }}
+            animate={{ opacity: 1, y: 0, rotateX: 0 }}
             transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           >
             TAHSEIN <span className="grad-text">REFATH M</span>
@@ -51,6 +63,7 @@ export default function Hero({ onNavigate }) {
 
           <motion.p
             className="hero-lead"
+            style={{ z: 16 }}
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -61,6 +74,7 @@ export default function Hero({ onNavigate }) {
 
           <motion.div
             className="hero-tech-strip"
+            style={{ z: 20 }}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
@@ -75,6 +89,7 @@ export default function Hero({ onNavigate }) {
 
           <motion.div
             className="hero-actions"
+            style={{ z: 28 }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
@@ -93,24 +108,26 @@ export default function Hero({ onNavigate }) {
               Download Resume &darr;
             </a>
           </motion.div>
-        </div>
+        </motion.div>
 
         {/* 3D Interactive Portrait Frame with Iris-Aperture Entrance */}
-        <div
+        <motion.div
           className="portrait-stage"
+          style={{ y: stageY, rotateX: stageRotateX, transformStyle: "preserve-3d" }}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
         >
-          <div className="portrait-ring" aria-hidden="true" />
+          <div className="portrait-ring" style={{ transform: "translateZ(-24px)" }} aria-hidden="true" />
           <motion.div
             className="portrait-card"
-            style={{ rotateX, rotateY }}
+            style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
             initial={{ opacity: 0, scale: 0.88, y: 40 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           >
             <motion.div
               className="portrait-inner"
+              style={{ transform: "translateZ(18px)", transformStyle: "preserve-3d" }}
               initial={{ clipPath: "circle(12% at 50% 45%)", filter: "brightness(1.6) saturate(0)" }}
               animate={{ clipPath: "circle(85% at 50% 50%)", filter: "brightness(1) saturate(1.05)" }}
               transition={{ duration: 1.15, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
@@ -121,7 +138,7 @@ export default function Hero({ onNavigate }) {
                 className="portrait-img"
               />
               <div className="portrait-vignette" />
-              <div className="portrait-hud">
+              <div className="portrait-hud" style={{ transform: "translateZ(26px)" }}>
                 <div>
                   <strong>Tahsein Refath M</strong>
                   <span>Thanjavur, TN &bull; CGPA 7.1/10</span>
@@ -132,6 +149,7 @@ export default function Hero({ onNavigate }) {
 
             <motion.div
               className="portrait-award"
+              style={{ z: 42 }}
               initial={{ opacity: 0, scale: 0.6, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 160, damping: 14, delay: 0.7 }}
@@ -139,7 +157,7 @@ export default function Hero({ onNavigate }) {
               &#127942; 1st Place &bull; Celestra &rsquo;26
             </motion.div>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

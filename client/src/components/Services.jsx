@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import Tilt3DCard from "./Tilt3DCard";
 import { SERVICES } from "../data/fallbackData";
 
 export default function Services() {
@@ -22,9 +23,8 @@ export default function Services() {
           {SERVICES.map((svc, idx) => (
             <motion.div
               key={svc.num}
-              className="glass-card cap-card"
-              initial={{ opacity: 0, y: 52, scale: 0.94 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              initial={{ opacity: 0, y: 52, scale: 0.94, rotateX: 16 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{
                 type: "spring",
@@ -33,10 +33,13 @@ export default function Services() {
                 delay: idx * 0.08
               }}
               whileHover={{ y: -6 }}
+              style={{ transformPerspective: 1000 }}
             >
-              <span className="cap-num">{svc.num}</span>
-              <h3>{svc.title}</h3>
-              <p>{svc.desc}</p>
+              <Tilt3DCard className="glass-card cap-card" maxTilt={7}>
+                <span className="cap-num z-pop-sm">{svc.num}</span>
+                <h3>{svc.title}</h3>
+                <p>{svc.desc}</p>
+              </Tilt3DCard>
             </motion.div>
           ))}
         </div>
