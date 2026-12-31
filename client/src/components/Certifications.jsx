@@ -10,6 +10,12 @@ const FIRST_PRIZE = {
 
 const CERTIFICATIONS = [
   {
+    title: "Certified Python Associate (CPA)",
+    issuer: "Accredion.org (MISAC, California - USA)",
+    date: "Lifetime",
+    detail: "Demonstrated understanding of Python's core concepts and programming paradigms."
+  },
+  {
     title: "Python for Data Science, AI & Development",
     issuer: "IBM / Coursera",
     date: "2024",
@@ -74,7 +80,7 @@ export default function Certifications() {
           </Tilt3DCard>
         </motion.div>
 
-        {/* Consistent Grid for the Other 4 Certifications */}
+        {/* Consistent Grid for the Other 5 Certifications */}
         <div className="cert-grid">
           {CERTIFICATIONS.map((cert, idx) => (
             <motion.div

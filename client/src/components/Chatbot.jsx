@@ -21,7 +21,7 @@ function getLocalAnswer(input) {
     return "Featured Engineering: 1) AI Business Detective (6+ formats, MAD Z-Score + Isolation Forest, 48 pytest tests), 2) Digital Lost & Found (5-factor similarity engine, 13 languages incl. RTL Arabic), 3) Nehru Canteen System (1st Place at Celestra '26), and 4) R & ML Research.";
   }
   if (/award|celestra|win|prize|hackathon|research|paper|intern|npro|cert/.test(q)) {
-    return "🏆 Tahsein won 1st Place at Celestra '26 Software Expo, completed an R Programming Data Science internship at Npro Technologies (Bangalore), co-authored 2 ML research papers, and holds certifications from IBM, IIT Bombay, and Infosys Springboard.";
+    return "🏆 Tahsein won 1st Place at Celestra '26 Software Expo, completed an R Programming Data Science internship at Npro Technologies (Bangalore), co-authored 2 ML research papers, and holds the Certified Python Associate (CPA) credential by Accredion.org along with certifications from IBM, IIT Bombay, and Infosys Springboard.";
   }
   if (/edu|college|degree|cgpa|grad|who|about|tahsein|school/.test(q)) {
     return "Tahsein Refath M is a 2026 B.Sc. Computer Science with Data Science graduate from Nehru Arts and Science College, Bharathiar University (CGPA 7.1/10), Class XII (51%, 2023) & Class X (2021) from Al Ameen Matriculation HSS. Based in Cholapuram, Thanjavur, and available to join immediately in Bengaluru.";
