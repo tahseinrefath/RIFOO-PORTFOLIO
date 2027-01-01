@@ -22,7 +22,7 @@ Interactive 3D-inspired full-stack portfolio built with **React 19**, **Vite**, 
   <a href="https://linkedin.com/in/tahsein-refath-m"><strong>💼 LinkedIn</strong></a> &bull;
   <a href="https://github.com/tahseinrefath/RIFOO-PORTFOLIO"><strong>💻 GitHub</strong></a> &bull;
   <a href="mailto:m.tahseinrifath@gmail.com"><strong>✉️ Email</strong></a> &bull;
-  <a href="https://wa.me/919789530496"><strong>💬 WhatsApp</strong></a>
+  <a href="https://wa.me/919342733208"><strong>💬 WhatsApp</strong></a>
 </p>
 
 </div>
@@ -56,7 +56,7 @@ RIFOO-PORTFOLIO/
 ├── client/
 │   ├── public/
 │   │   ├── images/                     # Portfolio portrait & static image assets
-│   │   └── TAHSEIN_REFATH_M_RESUME.pdf # Downloadable CV / Resume
+│   │   └── TAHSEIN_REFATH_M_CV.pdf     # Downloadable CV / Resume
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── AboutIntro.jsx          # Scroll-scrubbed bio + Bento stats

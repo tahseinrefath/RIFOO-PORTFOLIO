@@ -69,7 +69,7 @@ export default function Contact() {
                 Send a message &#8599;
               </button>
               <a
-                href="https://wa.me/919789530496"
+                href="https://wa.me/919342733208"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-whatsapp"
@@ -80,11 +80,11 @@ export default function Contact() {
                 Copy email
               </button>
               <a
-                href="./TAHSEIN_REFATH_M_RESUME.pdf"
-                download="TAHSEIN_REFATH_M_RESUME.pdf"
+                href="./TAHSEIN_REFATH_M_CV.pdf"
+                download="TAHSEIN_REFATH_M_CV.pdf"
                 className="btn-ghost"
               >
-                Download Resume &darr;
+                Download CV &darr;
               </a>
             </div>
           </motion.div>
@@ -105,14 +105,14 @@ export default function Contact() {
                 <em className="ci-ext">&#8599;</em>
               </a>
               <a
-                href="https://wa.me/919789530496"
+                href="https://wa.me/919342733208"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ci-row ci-row-link"
               >
                 <div>
                   <span>WHATSAPP</span>
-                  <strong>+91 97895 30496</strong>
+                  <strong>+91 93427 33208</strong>
                 </div>
                 <em className="ci-ext">&#8599;</em>
               </a>
@@ -129,7 +129,7 @@ export default function Contact() {
                 <div className="ci-socials">
                   <a href="https://github.com/tahseinrefath?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a>
                   <a href="https://linkedin.com/in/tahsein-refath-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
-                  <a href="https://wa.me/919789530496" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a>
+                  <a href="https://wa.me/919342733208" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a>
                   <a href="mailto:m.tahseinrifath@gmail.com" aria-label="Email">&#9993;</a>
                 </div>
               </div>

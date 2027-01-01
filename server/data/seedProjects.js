@@ -15,7 +15,7 @@ export const SEED_PROJECTS = [
       "Automated data cleaning & Data Quality Score (keeps missing profit blank, never silent 0).",
       "Month-over-month contribution ranking across Category, Region, Product, and Product × Region.",
       "Dual anomaly detection: Robust Z-Score (MAD) + Scikit-learn Isolation Forest.",
-      "Plain-English rule-based explainer + optional Claude AI + 48 automated pytest tests."
+      "Plain-English rule-based explainer + optional Claude AI + 50 automated pytest tests."
     ]
   },
   {

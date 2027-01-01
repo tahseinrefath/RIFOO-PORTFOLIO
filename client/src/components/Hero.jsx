@@ -101,11 +101,11 @@ export default function Hero({ onNavigate }) {
               Let&rsquo;s Connect
             </button>
             <a
-              href="./TAHSEIN_REFATH_M_RESUME.pdf"
-              download="TAHSEIN_REFATH_M_RESUME.pdf"
+              href="./TAHSEIN_REFATH_M_CV.pdf"
+              download="TAHSEIN_REFATH_M_CV.pdf"
               className="btn-ghost"
             >
-              Download Resume &darr;
+              Download CV &darr;
             </a>
           </motion.div>
         </motion.div>

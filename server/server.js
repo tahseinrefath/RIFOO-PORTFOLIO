@@ -200,7 +200,7 @@ app.post("/api/chat", apiPostLimiter, (req, res) => {
       "Tahsein's core stack includes Python (95%), Flask (92%), Pandas (94%), Power BI (90%), MySQL (91%), MS Excel (92%), Scikit-learn, R Programming, React, Node.js, MongoDB, PostgreSQL, Pytest, and Agentic AI.";
   } else if (/project|detective|lost|canteen|work|built/.test(q)) {
     reply =
-      "Key projects: 1) AI Business Detective (multi-format sales diagnostics + MAD/Isolation Forest + 48 pytest tests), 2) Digital Lost & Found (5-factor similarity matcher in 13 languages), and 3) Nehru Canteen System (1st Place at Celestra '26).";
+      "Key projects: 1) AI Business Detective (multi-format sales diagnostics + MAD/Isolation Forest + 50 pytest tests), 2) Digital Lost & Found (5-factor similarity matcher in 13 languages), and 3) Nehru Canteen System (1st Place at Celestra '26).";
   } else if (/award|celestra|win|prize|hackathon|research|paper|intern|npro|cert/.test(q)) {
     reply =
       "Tahsein won 1st Place at the Celestra '26 Software Expo for the Nehru Canteen System, completed an R Programming internship at Npro Technologies (Bangalore), co-authored 2 Machine Learning research papers, and holds the Certified Python Associate (CPA) certification by Accredion.org alongside IBM, IIT Bombay, and Infosys Springboard credentials.";
@@ -209,7 +209,7 @@ app.post("/api/chat", apiPostLimiter, (req, res) => {
       "Tahsein Refath M is a 2026 B.Sc. Computer Science with Data Science graduate from Nehru Arts and Science College (CGPA 7.1/10), based in Cholapuram, Thanjavur, India and available to join immediately in Bengaluru.";
   } else if (/contact|email|phone|whatsapp|hire|reach|cv|resume/.test(q)) {
     reply =
-      "You can reach Tahsein at m.tahseinrifath@gmail.com or +91 9789530496 (WhatsApp), or use the 'Send a message' button in the Contact section!";
+      "You can reach Tahsein at m.tahseinrifath@gmail.com or +91 9342733208 (WhatsApp), or use the 'Send a message' button in the Contact section!";
   }
   return res.json({ reply });
 });

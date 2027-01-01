@@ -18,7 +18,7 @@ function getLocalAnswer(input) {
     return "Core Skills: Python, JavaScript, SQL, HTML, CSS, Flask, MySQL, Pandas, NumPy, Scikit-learn, Power BI, Tableau, MS Excel (Pivot Tables, Charts, VLOOKUP), Git & GitHub. Currently learning React.js, Node.js, MongoDB, and R Programming.";
   }
   if (/project|detective|lost|canteen|work|built|portfolio/.test(q)) {
-    return "Featured Engineering: 1) AI Business Detective (6+ formats, MAD Z-Score + Isolation Forest, 48 pytest tests), 2) Digital Lost & Found (5-factor similarity engine, 13 languages incl. RTL Arabic), 3) Nehru Canteen System (1st Place at Celestra '26), and 4) R & ML Research.";
+    return "Featured Engineering: 1) AI Business Detective (6+ formats, MAD Z-Score + Isolation Forest, 50 pytest tests), 2) Digital Lost & Found (5-factor similarity engine, 13 languages incl. RTL Arabic), 3) Nehru Canteen System (1st Place at Celestra '26), and 4) R & ML Research.";
   }
   if (/award|celestra|win|prize|hackathon|research|paper|intern|npro|cert/.test(q)) {
     return "🏆 Tahsein won 1st Place at Celestra '26 Software Expo, completed an R Programming Data Science internship at Npro Technologies (Bangalore), co-authored 2 ML research papers, and holds the Certified Python Associate (CPA) credential by Accredion.org along with certifications from IBM, IIT Bombay, and Infosys Springboard.";
@@ -27,7 +27,7 @@ function getLocalAnswer(input) {
     return "Tahsein Refath M is a 2026 B.Sc. Computer Science with Data Science graduate from Nehru Arts and Science College, Bharathiar University (CGPA 7.1/10), Class XII (51%, 2023) & Class X (2021) from Al Ameen Matriculation HSS. Based in Cholapuram, Thanjavur, and available to join immediately in Bengaluru.";
   }
   if (/contact|email|phone|whatsapp|hire|reach|cv|resume/.test(q)) {
-    return "📧 Email: m.tahseinrifath@gmail.com | 📱 Phone/WhatsApp: +91 9789530496. You can also download his CV or send a direct message in the Contact section!";
+    return "📧 Email: m.tahseinrifath@gmail.com | 📱 Phone/WhatsApp: +91 9342733208. You can also download his CV or send a direct message in the Contact section!";
   }
   return "Great question! I can tell you about Tahsein's skills (Python, Flask, React, Power BI, SQL, MongoDB), his 4 featured projects, his Celestra '26 1st Place award, or his contact details. What would you like to explore?";
 }
